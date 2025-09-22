@@ -76,21 +76,16 @@ for r in range(rows):
             thumbnail(thumbs[i], caption, deleted=(i in deleted))
 
             # Controles
-            b1, b2, b3, b4 = st.columns(4)
+            b1, b2, b3 = st.columns(3)
             with b1:
-                if st.button("⟲ -90°", key=f"rotl_{i}"):
+                if st.button("⟲", key=f"rotl_{i}"):
                     rotations[i] = rotations.get(i, 0) - 90
                     st.rerun()
             with b2:
-                if st.button("⟳ +90°", key=f"rotr_{i}"):
+                if st.button("⟳", key=f"rotr_{i}"):
                     rotations[i] = rotations.get(i, 0) + 90
                     st.rerun()
             with b3:
-                if st.button("↺ Reset", key=f"res_{i}"):
-                    if i in rotations:
-                        rotations.pop(i)
-                        st.rerun()
-            with b4:
                 lab = "🗑️" if i not in deleted else "↩️"
                 if st.button(lab, key=f"del_{i}"):
                     if i in deleted:
