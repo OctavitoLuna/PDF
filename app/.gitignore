@@ -1,0 +1,6 @@
+build/
+dist/
+PDFToolkit.spec
+.venv/
+venv/
+app/__pycache__
